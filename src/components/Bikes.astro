@@ -1,0 +1,56 @@
+---
+import site from '../content/site.json';
+import Photo from './Photo.astro';
+const { bikes } = site;
+---
+
+<section id="bikes" class="container section">
+  <h2>{bikes.title}</h2>
+  <p class="section-intro">{bikes.intro}</p>
+  <ul class="grid">
+    {
+      bikes.categories.map((cat) => (
+        <li class="card">
+          <div class="media">
+            <Photo name={cat.photo as keyof typeof site.photos} sizes="(min-width: 1200px) 280px, (min-width: 600px) 45vw, 100vw" widths={[400, 800]} />
+          </div>
+          <div class="body">
+            <h3>{cat.name}</h3>
+            <p>{cat.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="accessories">{bikes.accessories}</p>
+</section>
+
+<style>
+  .section { padding-top: 88px; padding-bottom: 40px; }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .media { aspect-ratio: 4 / 3; }
+
+  .body { padding: 24px 28px 28px; }
+
+  h3 { margin: 0 0 8px; font-size: 28px; }
+
+  .body p { margin: 0; line-height: 1.55; color: var(--muted); }
+
+  .accessories { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
+</style>

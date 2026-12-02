@@ -1,0 +1,122 @@
+---
+import site from '../content/site.json';
+import Photo from './Photo.astro';
+const { service, business } = site;
+const { special } = service;
+---
+
+<section id="service" class="container section">
+  <h2>{service.title}</h2>
+  <div class="layout">
+    <div class="special on-dark">
+      <p class="eyebrow">{special.eyebrow}</p>
+      <h3>{special.name}</h3>
+      <p class="price">
+        <span class="now">{special.price}</span>
+        <span class="regular"><span class="visually-hidden">Regular price </span><s>{special.regular}</s></span>
+        <span class="note">{special.priceNote}</span>
+      </p>
+      <p class="desc">{special.text}</p>
+      <a href={business.phoneHref} class="btn btn-accent">{special.cta}</a>
+    </div>
+    <div class="side">
+      <div class="media">
+        <Photo name="service" sizes="(min-width: 1200px) 380px, 100vw" widths={[400, 800]} />
+      </div>
+      <ul class="items">
+        {
+          service.items.map((item) => (
+            <li>
+              <span class="item-name">{item.name}</span>
+              <span class="item-price">{item.price}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note-text">{service.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { padding-top: 48px; padding-bottom: 40px; }
+
+  h2 { margin-bottom: 32px; }
+
+  .layout { display: flex; flex-wrap: wrap; gap: 24px; }
+
+  .special {
+    flex: 2 1 460px;
+    min-width: 0;
+    background: var(--brown);
+    color: var(--white);
+    border-radius: var(--radius-box);
+    padding: clamp(28px, 5vw, 36px);
+  }
+
+  .special .eyebrow { color: var(--orange-on-brown); }
+
+  .special h3 { margin: 10px 0 0; font-size: 44px; font-weight: 800; }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 10px 0 0;
+  }
+
+  .now {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 72px;
+    line-height: 1;
+  }
+
+  .regular { font-size: 18px; color: var(--on-brown); }
+  .note { font-size: 15px; color: var(--on-brown); }
+
+  .desc {
+    margin: 20px 0 24px;
+    line-height: 1.6;
+    color: var(--on-brown);
+    max-width: 560px;
+  }
+
+  .side {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .media {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .items li {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .item-name { font-weight: 600; }
+  .item-price { color: var(--tag); }
+
+  .note-text { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+</style>

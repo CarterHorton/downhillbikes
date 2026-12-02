@@ -1,0 +1,134 @@
+{
+  "business": {
+    "name": "Downhill Bikes & Accessories",
+    "wordmark": "Downhill Bikes",
+    "tagline": "& Accessories · Branson, MO",
+    "address": ["116 Flynn Rd, Suite C", "Branson, MO 65616"],
+    "phone": "417-335-4455",
+    "phoneHref": "tel:+14173354455",
+    "directionsUrl": "https://www.google.com/maps/place/Downhill+Bikes+%26+Accessories/@36.676741,-93.267048,14z/data=!4m5!3m4!1s0x0:0x33a1a68b307d4844!8m2!3d36.677068!4d-93.251341",
+    "founded": "1996",
+    "footerLocation": "Branson, Missouri",
+    "demoNote": "Demo site by Carter Horton. Not the official Downhill Bikes & Accessories website."
+  },
+
+  "nav": [
+    { "label": "Bikes", "href": "#bikes" },
+    { "label": "Service", "href": "#service" },
+    { "label": "Rentals", "href": "#rentals" },
+    { "label": "Trails", "href": "#trails" },
+    { "label": "Visit", "href": "#visit" }
+  ],
+
+  "hero": {
+    "eyebrow": "The tri-lakes bike shop since 1996",
+    "titleLines": ["Ride the Ozarks.", "We'll keep you rolling."],
+    "text": "Mountain, road, hybrid and kids' bikes, a full-service repair shop, rentals and honest trail advice from people who ride here.",
+    "primary": { "label": "Book a tune-up", "href": "#service" },
+    "secondary": { "label": "Get directions" }
+  },
+
+  "highlights": ["Est. 1996, Hollister", "Trek preferred retailer", "Full-service repair", "Bike rentals"],
+
+  "bikes": {
+    "title": "Bikes for every rider",
+    "intro": "See it, touch it, ride it before you buy. If we don't have your size in stock, we'll order it fast.",
+    "categories": [
+      { "name": "Mountain", "text": "Hardtails and full-suspension for Ozark rock and roots.", "photo": "bikeMountain" },
+      { "name": "Road & Gravel", "text": "Fast, light bikes for long rides on Branson's back roads.", "photo": "bikeRoad" },
+      { "name": "Hybrid", "text": "Comfortable all-rounders for greenways and town.", "photo": "bikeHybrid" },
+      { "name": "Kids", "text": "First bikes and growing-up sizes, fitted right.", "photo": "bikeKids" }
+    ],
+    "accessories": "Plus helmets, lights, tubes, locks and the rest of the accessories wall."
+  },
+
+  "service": {
+    "title": "Service & repair",
+    "special": {
+      "eyebrow": "Service special",
+      "name": "Full overhaul",
+      "price": "$150",
+      "regular": "$209.99",
+      "priceNote": "labor & parts",
+      "text": "Full disassembly, cleaning and adjustment of the drivetrain, hubs, bottom bracket, headset and shifters, plus wheel truing.",
+      "cta": "Call to book"
+    },
+    "items": [
+      { "name": "48-hour service", "price": "[PRICE]" },
+      { "name": "Express 1-day", "price": "[PRICE]" },
+      { "name": "Tube package", "price": "[PRICE]" }
+    ],
+    "note": "Any brand, any bike. Drop it off or call ahead and we'll tell you what it needs."
+  },
+
+  "rentals": {
+    "title": "Rent a bike",
+    "text": "Hybrid, road and mountain rentals in a range of sizes. In town for the weekend? Call a few days ahead and we'll have one ready, plus a trail that fits your riding.",
+    "cta": "Reserve a rental"
+  },
+
+  "reviews": {
+    "title": "What riders say",
+    "items": [
+      { "name": "Matt Smith", "text": "Service has been very reliable to whenever I did have problems with the bike." },
+      { "name": "Colby Africa", "text": "We love the environment, the products, and the service." },
+      { "name": "Jennifer Eagle", "text": "Great customer service." },
+      { "name": "Michael Engle", "text": "Great service and reasonable price." }
+    ]
+  },
+
+  "trails": {
+    "title": "Where to ride",
+    "intro": "Our favorite trails within a drive of the shop. Tap one to open it in Google Maps.",
+    "groups": [
+      {
+        "name": "Dirt · SW Missouri",
+        "trails": [
+          { "name": "Two Rivers Trail", "url": "https://www.google.com/maps/search/?api=1&query=Two+Rivers+Bike+Park%2C+Highlandville%2C+MO" },
+          { "name": "Busiek State Forest", "url": "https://www.google.com/maps/search/?api=1&query=Busiek+State+Forest+and+Wildlife+Area%2C+MO" },
+          { "name": "Sac River Trails", "url": "https://www.google.com/maps/search/?api=1&query=Sac+River+Trails%2C+Springfield%2C+MO" },
+          { "name": "White River Valley Trails", "url": "https://www.google.com/maps/search/?api=1&query=White+River+Valley+Trail+System%2C+Missouri" }
+        ]
+      },
+      {
+        "name": "Dirt · NW Arkansas",
+        "trails": [
+          { "name": "Hobbs State Park", "url": "https://www.google.com/maps/search/?api=1&query=Hobbs+State+Park-Conservation+Area%2C+Rogers%2C+AR" },
+          { "name": "Slaughter Pen", "url": "https://www.google.com/maps/search/?api=1&query=Slaughter+Pen+Trail%2C+Bentonville%2C+AR" },
+          { "name": "The Back 40", "url": "https://www.google.com/maps/search/?api=1&query=Back+40+Trail%2C+Bella+Vista%2C+AR" }
+        ]
+      },
+      {
+        "name": "Paved",
+        "trails": [
+          { "name": "Ozark Greenways", "url": "https://www.google.com/maps/search/?api=1&query=Ozark+Greenways%2C+Springfield%2C+MO" },
+          { "name": "State Park Marina", "url": "https://www.google.com/maps/search/?api=1&query=State+Park+Marina%2C+Branson%2C+MO" },
+          { "name": "Razorback Greenway", "url": "https://www.google.com/maps/search/?api=1&query=Razorback+Regional+Greenway%2C+Arkansas" }
+        ]
+      }
+    ]
+  },
+
+  "visit": {
+    "title": "Come see us",
+    "hoursTitle": "Hours",
+    "hours": [
+      { "days": "Tuesday", "time": "10am – 4pm" },
+      { "days": "Wed – Fri", "time": "10am – 5pm" },
+      { "days": "Saturday", "time": "10am – 4pm" },
+      { "days": "Sun – Mon", "time": "Closed" }
+    ]
+  },
+
+  "photos": {
+    "hero": { "src": "", "alt": "Riders on a wooded Ozarks trail", "placeholder": "Hero photo: shop or trail, landscape" },
+    "bikeMountain": { "src": "", "alt": "Mountain bikes on the shop floor", "placeholder": "Mountain bike photo" },
+    "bikeRoad": { "src": "", "alt": "Road and gravel bikes on the shop floor", "placeholder": "Road / gravel bike photo" },
+    "bikeHybrid": { "src": "", "alt": "Hybrid bikes on the shop floor", "placeholder": "Hybrid bike photo" },
+    "bikeKids": { "src": "", "alt": "Kids' bikes on the shop floor", "placeholder": "Kids bike photo" },
+    "service": { "src": "", "alt": "A bike in the repair stand", "placeholder": "Bike in the repair stand" },
+    "rentals": { "src": "", "alt": "Rental bikes ready to ride", "placeholder": "Rental fleet or rider on a trail" },
+    "trails": { "src": "", "alt": "A singletrack trail through the Ozarks woods", "placeholder": "Wide trail shot" },
+    "visit": { "src": "", "alt": "The front of the Downhill Bikes shop on Flynn Rd", "placeholder": "Shop exterior" }
+  }
+}

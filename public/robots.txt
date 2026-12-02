@@ -1,0 +1,4 @@
+# Demo site: not the official Downhill Bikes & Accessories website.
+# Keep search engines out until the owner approves it.
+User-agent: *
+Disallow: /

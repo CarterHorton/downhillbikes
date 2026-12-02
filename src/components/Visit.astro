@@ -1,0 +1,103 @@
+---
+import site from '../content/site.json';
+import Photo from './Photo.astro';
+const { visit, business } = site;
+const year = new Date().getFullYear();
+---
+
+<section id="visit" class="visit on-dark">
+  <div class="container layout">
+    <div class="col">
+      <h2>{visit.title}</h2>
+      <address>
+        {business.address[0]}<br />{business.address[1]}
+      </address>
+      <p class="phone"><a href={business.phoneHref}>{business.phone}</a></p>
+      <a href={business.directionsUrl} class="btn btn-accent" target="_blank" rel="noopener">
+        Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span>
+      </a>
+    </div>
+    <div class="col">
+      <h3>{visit.hoursTitle}</h3>
+      <dl>
+        {
+          visit.hours.map((row) => (
+            <>
+              <dt>{row.days}</dt>
+              <dd>{row.time}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="col media">
+      <Photo name="visit" tone="dark" sizes="(min-width: 1200px) 360px, 100vw" widths={[400, 800]} />
+    </div>
+  </div>
+  <footer class="footer">
+    <p>© {year} {business.name} · {business.footerLocation}</p>
+    <p class="demo">{business.demoNote}</p>
+  </footer>
+</section>
+
+<style>
+  .visit {
+    background: var(--brown);
+    color: var(--white);
+    margin-top: 48px;
+  }
+
+  .layout {
+    padding-top: 72px;
+    padding-bottom: 72px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+  }
+
+  .col { flex: 1 1 300px; min-width: 0; }
+
+  h2 { margin-bottom: 20px; }
+
+  address {
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .phone { margin: 16px 0 24px; font-size: 18px; }
+
+  .phone a { color: var(--white); font-weight: 600; }
+  .phone a:hover { color: var(--orange-on-photo); }
+
+  h3 { margin: 6px 0 16px; font-size: 28px; }
+
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 32px;
+    font-size: 17px;
+  }
+
+  dt { color: var(--on-brown); }
+  dd { margin: 0; }
+
+  .media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    align-self: flex-start;
+  }
+
+  .footer {
+    border-top: 1px solid var(--brown-line);
+    padding: 20px var(--pad);
+    text-align: center;
+    font-size: 14px;
+    color: #D9C6B6;
+  }
+
+  .footer p { margin: 0; }
+  .footer .demo { margin-top: 6px; color: var(--on-brown); }
+</style>

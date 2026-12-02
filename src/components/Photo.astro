@@ -1,0 +1,84 @@
+---
+/**
+ * Shows a real photo when site.json gives one, otherwise a labelled placeholder.
+ * Real photos go in src/assets/photos/ (set "src" to the file name in site.json)
+ * and are optimized by Astro's <Image>.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import site from '../content/site.json';
+
+type PhotoKey = keyof typeof site.photos;
+
+interface Props {
+  name: PhotoKey;
+  class?: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  /** Placeholder colors: light (on white sections) or dark (on brown sections). */
+  tone?: 'light' | 'dark';
+}
+
+const {
+  name,
+  class: className,
+  widths = [400, 800, 1200],
+  sizes = '(min-width: 1200px) 400px, 100vw',
+  loading = 'lazy',
+  tone = 'light',
+} = Astro.props;
+const photo = site.photos[name];
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/photos/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const file = photo.src ? files[`../assets/photos/${photo.src}`]?.default : undefined;
+
+if (photo.src && !file) {
+  throw new Error(`Photo "${photo.src}" for "${name}" was not found in src/assets/photos/`);
+}
+---
+
+{
+  file ? (
+    <Image
+      src={file}
+      alt={photo.alt}
+      widths={widths}
+      sizes={sizes}
+      loading={loading}
+      class:list={['photo', className]}
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={`Photo placeholder: ${photo.alt}`}
+      class:list={['photo', 'placeholder', `tone-${tone}`, className]}
+    >
+      <span aria-hidden="true">[{photo.placeholder}]</span>
+    </div>
+  )
+}
+
+<style>
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .tone-light { background: var(--tint); color: var(--tag); }
+  .tone-dark { background: var(--placeholder-dark); color: var(--on-brown); }
+</style>

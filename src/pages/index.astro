@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Highlights from '../components/Highlights.astro';
+import Bikes from '../components/Bikes.astro';
+import Service from '../components/Service.astro';
+import Rentals from '../components/Rentals.astro';
+import Reviews from '../components/Reviews.astro';
+import Trails from '../components/Trails.astro';
+import Visit from '../components/Visit.astro';
+---
+
+<Base
+  title="Downhill Bikes & Accessories · Bike shop in Branson, MO"
+  description="Mountain, road, hybrid and kids' bikes, full-service repair and rentals in Branson, Missouri. The tri-lakes bike shop since 1996."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Highlights />
+    <Bikes />
+    <Service />
+    <Rentals />
+    <Reviews />
+    <Trails />
+  </main>
+  <Visit />
+</Base>

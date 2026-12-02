@@ -1,0 +1,52 @@
+---
+import site from '../content/site.json';
+import Photo from './Photo.astro';
+const { rentals, business } = site;
+---
+
+<section id="rentals" class="container section">
+  <div class="box">
+    <div class="copy">
+      <h2>{rentals.title}</h2>
+      <p>{rentals.text}</p>
+      <a href={business.phoneHref} class="btn btn-brown">{rentals.cta}</a>
+    </div>
+    <div class="media">
+      <Photo name="rentals" tone="dark" sizes="(min-width: 1200px) 440px, 100vw" widths={[400, 800]} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { padding-top: 48px; padding-bottom: 48px; }
+
+  .box {
+    background: var(--tint);
+    border-radius: var(--radius-box);
+    padding: clamp(24px, 5vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .copy { flex: 1 1 420px; min-width: 0; }
+
+  h2 { font-size: clamp(36px, 6vw, 46px); }
+
+  .copy p {
+    margin: 10px 0 24px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  .media {
+    flex: 1 1 300px;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+</style>
